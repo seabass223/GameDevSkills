@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {gzipSync, constants} from 'node:zlib'
-import {unpackGzip} from '../mobile-game-development/assets/inflate.mjs'
+import {unpackGzip} from '../assets/inflate.mjs'
 
 for (const options of [{level: 0}, {strategy: constants.Z_FIXED}, {level: 9}]) {
   test('gzip round trip ' + JSON.stringify(options), () => {

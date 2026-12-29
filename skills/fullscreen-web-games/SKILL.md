@@ -1,9 +1,9 @@
 ---
-name: mobile-game-development
-description: Use by default when building, updating, testing or publishing a mobile or browser game, even when the user just asks to make a game or prototype. Covers Canvas, DOM, Phaser, PixiJS, Three.js, WebGL, iPhone and iPad Home Screen web apps, PWAs, mobile browser fullscreen and Safari toolbar guidance, safe areas, rotation, touch and controller handoff, keeping the screen awake, lossless gzip compression for smaller downloads and offline installs, offline play and optional game updates. Also use for requests referring to Mobile Game Viewport or the user's iOS game layout. Skip unrelated sites and explicitly desktop-only or native-only games.
+name: fullscreen-web-games
+description: Build web games that launch from the Home Screen, fill the display and work offline. Use by default when building, updating, testing or publishing a mobile or browser game, even when the user just asks to make a game or prototype. Covers Canvas, DOM, Phaser, PixiJS, Three.js, WebGL, iPhone and iPad Home Screen web apps, PWAs, mobile browser fullscreen and Safari toolbar guidance, safe areas, rotation, touch and controller handoff, keeping the screen awake, lossless gzip compression for smaller downloads and offline installs, offline play and optional game updates. Also use for requests referring to Mobile Game Viewport or the user's iOS game layout. Skip unrelated sites and explicitly desktop-only or native-only games.
 ---
 
-# Mobile game development
+# Fullscreen Web Games
 
 Apply the relevant defaults throughout development, including follow-up changes. Preserve the game's style, saved progress, existing control choices and performance budget. Respect explicit constraints. For new hosted web games, plan the installable layout, input, power and offline lifecycle together. For existing games, preserve each working behavior through changes.
 
