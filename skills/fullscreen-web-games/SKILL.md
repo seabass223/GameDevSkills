@@ -1,11 +1,19 @@
 ---
 name: fullscreen-web-games
-description: Build web games that launch from the Home Screen, fill the display and work offline. Use by default when building, updating, testing or publishing a mobile or browser game, even when the user just asks to make a game or prototype. Covers Canvas, DOM, Phaser, PixiJS, Three.js, WebGL, iPhone and iPad Home Screen web apps, PWAs, mobile browser fullscreen and Safari toolbar guidance, safe areas, rotation, touch and controller handoff, keeping the screen awake, lossless gzip compression for smaller downloads and offline installs, offline play and optional game updates. Also use for requests referring to Mobile Game Viewport or the user's iOS game layout. Skip unrelated sites and explicitly desktop-only or native-only games.
+description: Build web games that launch from the Home Screen, fill the display and support touch and controller play. Use by default when building, updating, testing or publishing a mobile or browser game, even when the user just asks to make a game or prototype. Covers Canvas, DOM, Phaser, PixiJS, Three.js, WebGL, iPhone and iPad Home Screen web apps, PWAs, mobile browser fullscreen and Safari toolbar guidance, safe areas, rotation, touch and controller handoff, keeping the screen awake, lossless gzip compression for smaller downloads. Also use for requests referring to Mobile Game Viewport or the user's iOS game layout. Skip unrelated sites and explicitly desktop-only or native-only games.
 ---
 
 # Fullscreen Web Games
 
-Apply the relevant defaults throughout development, including follow-up changes. Preserve the game's style, saved progress, existing control choices and performance budget. Respect explicit constraints. For new hosted web games, plan the installable layout, input, power and offline lifecycle together. For existing games, preserve each working behavior through changes.
+Apply the relevant defaults throughout development, including follow-up changes. Preserve the game's style, saved progress, existing control choices and performance budget. Respect explicit constraints. For new hosted web games, plan layout, input and power together. For existing games, preserve each working behavior through changes.
+
+## Offer optional offline support
+
+For a hosted game without this setup, ask once if the user has not already decided.
+
+> Would you like a Home Screen manifest, offline play after the first connected launch, and optional game updates?
+
+If requested or accepted, use [`$manifest-offline-cache`](../manifest-offline-cache/SKILL.md) for the requested features. Otherwise continue fullscreen work without adding a manifest, service worker or updater. Preserve existing installations and skip the question for standalone files.
 
 ## Fill the mobile display
 
@@ -20,14 +28,13 @@ Merge these settings into the initial HTML head or framework metadata. Keep one 
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="./site.webmanifest">
 ```
 
-For a hosted game, include a real manifest with the game's name, icons, valid launch URL and scope, and `"display": "standalone"`. Preserve existing app identity and deployment paths. For a single-file deliverable, keep it self-contained and omit links to missing resources. Size the game correctly on first paint. Fullscreen is an optional menu action and must never be requested automatically.
+For a single-file deliverable, keep it self-contained and omit links to missing resources. Size the game correctly on first paint. Fullscreen is an optional menu action and must never be requested automatically.
 
 ## Offer Full Screen in mobile browsers
 
-By default, include a compact **Full Screen** action with an expand icon on the title or main menu of mobile web games. Match the game's style. Keep Start prominent, preserve space for offline status and updates, and support the game's menu inputs. Show guidance only on request. Keep the action and its hit area out of gameplay, desktop tabs and installed apps.
+By default, include a compact **Full Screen** action with an expand icon on the title or main menu of mobile web games. Match the game's style. Keep Start prominent, leave room for any existing status and update controls, and support the game's menu inputs. Show guidance only on request. Keep the action and its hit area out of gameplay, desktop tabs and installed apps.
 
 Determine eligibility once on the client at launch. A narrow window or touch input alone cannot identify a mobile browser. Include iPadOS in desktop browsing mode. Keep this decision separate from the live fullscreen state so entering fullscreen leaves a way to exit.
 
@@ -118,7 +125,7 @@ Never let a double tap, repeated joystick press, pinch or trackpad gesture zoom 
 
 - Keep play surfaces free of text selection, long-press callouts, drag, scrolling and accidental double-tap zoom. Scope gesture suppression to the game. Track each pointer independently, capture drags and clear held inputs on release, cancellation, lost capture, blur and backgrounding.
 - Where gamepads are supported, detect controllers on launch and hot plug. A button press may be needed before the browser exposes a paired controller. Handle empty slots. Keep controls usable while waiting. Respect active touches, dead zones and custom bindings.
-- In controller play, hide virtual controls and their hit areas. Reflow the HUD into the available space. Keep the layout through menu taps and allow deliberate touch steering to restore it. Clear stale inputs and pause safely if the active pad drops. Keep menus and update choices accessible by controller and touch.
+- In controller play, hide virtual controls and their hit areas. Reflow the HUD into the available space. Keep the layout through menu taps and allow deliberate touch steering to restore it. Clear stale inputs and pause safely if the active pad drops. Keep menus accessible by controller and touch.
 
 ## Keep the screen awake during play
 
@@ -131,33 +138,21 @@ Use **lossless gzip packs** for new games and updates, including routine rebuild
 
 - Pack compressible engine and game code, shaders, level data, baked lighting and embedded sound data. Separate stable assets from frequently edited gameplay so small patches reuse large packs. Preserve original audio, art, resolution and game behavior. Leave already compressed media intact. Respect user size targets without introducing a fixed cap or lossy conversion.
 - Ship only the smaller usable representation of each asset. Count the launcher, fallback and any encoding overhead. Keep ordinary files where packing increases size, breaks compatibility or exceeds the startup budget. Keep standalone HTML self-contained.
-- Verify and decompress each needed pack once at startup or before its level loads. Keep decompression out of frame and audio callbacks. Preserve first launch without a service worker, relative asset URLs, module and worker loading, and offline recovery.
-- Generate hashes and size totals from the final packed files. Cache the compressed bytes and reuse unchanged packs. Count only required transfers in an update. Exclude expanded in-memory copies from the offline total.
-
-## Support offline play and optional releases
-
-- For an installable game on HTTPS, keep the launcher stable and scope the service worker to the game. Serve the selected, complete local version first, including navigation. Start without a network timeout or update check blocking play. Service worker activation alone must never replace the selected game.
-- On first connected launch, save the playable build. Include HTML, versioned imports, engine dependencies, icons, launch art, fonts, audio, models, levels and any runtime data. Bundle external dependencies when permitted. Keep stable application identity, scope and save keys. Keep saves independent of release caches.
-- Show progress, retry and a clear ready-offline state. Confirm the launcher controls the page and verify the complete asset inventory before indicating readiness. Preserve online play if storage or service workers are unavailable. A standalone HTML file can embed its resources. Explain which features of a networked game actually require a connection.
-- Show two separate sizes in the updater. Before installing, show the estimated download for this update and the total size of the resulting offline game. During the first save, updates and repairs, show bytes downloaded out of the planned download and bytes saved out of the full offline size. Keep the installed size visible after restart. Use readable B, KB, MB or GB units in a compact layout.
-- Count verified, reused files toward the offline copy only. Revise the download total if a missing or damaged file must be fetched. Avoid double-counting retries or embedded files. Use the release inventory to measure the playable copy and label estimates clearly when compression or storage overhead can change actual usage. If a size is unknown, keep progress useful without inventing a total.
-- Check a fresh manifest in the background, bypassing caches. Use an explicit ordered release version. Only offer an update when the manifest identifies a newer release. An offline, failed or invalid check should be silent if the current copy works. Keep the notice in menus. Make the update optional with an explicit install action and a safe continue/later choice. Never interrupt play, force a restart or silently switch on the next launch.
-- Make the current version label a tappable update check. Support keyboard and controller activation where available. Check only if no check has run or the latest automatic or manual check was more than five minutes ago. Share a timestamp across checks, ignore duplicate requests in flight and give brief feedback on early taps. Keep installation and restart separate from checking.
-- Once accepted, stage the new files in a separate versioned cache, verify the inventory and integrity, then switch the selected release in one write. Preserve the working copy on interruption, corruption or quota failure. Avoid mixing versions across tabs. Restart only at a safe point with consent. Limit cleanup to obsolete game caches.
-- During release, regenerate the asset list and hashes after final edits. Check version consistency across the manifest, launch HTML, import map and runtime requests. Before travel, advise opening the installed icon online, waiting for readiness and testing a cold launch in airplane mode from that same icon. Storage can be cleared by the OS or user.
+- Verify and decompress each needed pack once at startup or before its level loads. Keep decompression out of frame and audio callbacks. Preserve first launch without a service worker, relative asset URLs, and module and worker loading.
+- Generate hashes and size totals from the final packed files.
 
 ## Verify the result
 
-Compare the complete release and offline byte counts before and after packing. Verify byte-for-byte recovery of every packed input. Test the deployed loader, fallback where used, startup time, peak memory where measurable, audio and gameplay. Check that a small gameplay edit reuses unchanged packs and a corrupt pack cannot replace a working install. Report measured savings and any skipped compression or untested device behavior.
+Compare the complete release size before and after packing. Verify byte-for-byte recovery of every packed input. Test the deployed loader, fallback where used, startup time, peak memory where measurable, audio and gameplay. Check that a small gameplay edit reuses unchanged packs and the loader rejects corrupt packs. Report measured savings and any skipped compression or untested device behavior.
 
-Check the served head, manifest and launch URL. Inspect loading, menus, play and pause in portrait, landscape and short landscape. Compare the surface's `getBoundingClientRect()` with the viewport or allocated container on all four edges within one CSS pixel. Check scrolling, stretching, clipping and taps after rotation.
+Check the served head and launch URL. Inspect loading, menus, play and pause in portrait, landscape and short landscape. Compare the surface's `getBoundingClientRect()` with the viewport or allocated container on all four edges within one CSS pixel. Check scrolling, stretching, clipping and taps after rotation.
 
 Double-tap the joystick center, edge and surrounding canvas, repeat while holding Fire, then pinch across controls. Check that `visualViewport.scale` stays at 1 where available, screen bounds and hit targets stay aligned, both taps register, release clears movement, and menus still scroll and accept taps. Repeat in Safari and the Home Screen app. Distinguish synthetic gesture tests from device checks.
 
-Verify **Full Screen** appears only on the mobile browser main menu. Check iPhone Safari, desktop-style iPadOS, Android, a narrow touch desktop window and installed launches. Test entry, exit, denial and the illustrated fallback. Rotate with help open, dismiss it, and verify the controls still align after the toolbar changes. Check for overlaps with an update offer in short landscape.
+Verify **Full Screen** appears only on the mobile browser main menu. Check iPhone Safari, desktop-style iPadOS, Android, a narrow touch desktop window and installed launches. Test entry, exit, denial and the illustrated fallback. Rotate with help open, dismiss it, and verify the controls still align after the toolbar changes. Check for overlaps with any existing update offer in short landscape.
 
 On an iPhone or simulator, check Safari and a cold Home Screen launch before rotating. Inspect both physical edges together after the layout settles. A canvas can fill the reported viewport while iOS still reserves a strip. Repeat after rotation and resume. If the status bar setting changed, try a fresh Home Screen icon alongside the original, preserving local saves. iOS can retain launch settings from installation.
 
 For a simulated regression check, start at 402 × 812 CSS pixels with a 62 px top inset and a 34 px bottom inset. Expand to 402 × 874 after launch with the same insets. Check that the world reaches both edges, bottom controls stay above the home indicator and taps still align. Use these numbers only as a test fixture. Distinguish simulated results from device verification. Treat `black-translucent` as a legacy compatibility setting whose behavior varies by iOS version.
 
-Exercise a controller-only session, disconnect and touch recovery. Check lock acquisition, denial, late completion, pause, background and resume. Test cold launch with the network disabled, unchanged and newer manifests, deferring an update through relaunch, failed downloads, successful opt-in and save continuity. Check the byte counts on a fresh install, a small update that reuses large files, a repair and an offline restart. Test rapid version taps, a tap at exactly five minutes and another just after. Only the last should request a new manifest after a check. Confirm no unexpected network dependency in actual gameplay. State what was simulated and what was verified on hardware.
+Exercise a controller-only session, disconnect and touch recovery. Check lock acquisition, denial, late completion, pause, background and resume. State what was simulated and what was verified on hardware.

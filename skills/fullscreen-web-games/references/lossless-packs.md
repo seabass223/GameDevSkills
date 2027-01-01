@@ -1,10 +1,10 @@
 # Lossless release packs
 
-Use the Iron Maw v58 approach for offline games. For example, put the engine, level data and gameplay in separate packs so a movement change only replaces the gameplay pack and small release metadata. Choose boundaries by what loads together and what changes together. Reuse the project's existing build tools.
+Use the Iron Maw v58 approach for web games. For example, put the engine, level data and gameplay in separate packs so a movement change only replaces the gameplay pack and small release metadata. Choose boundaries by what loads together and what changes together. Reuse the project's existing build tools.
 
 ## Build
 
-Run after bundling and asset generation, before writing the offline inventory. Pass the exact bytes of one bundle or data file to this Node helper. For a group of UTF-8 modules, serialize a map of relative paths to source strings in stable path order. Keep version numbers and timestamps out of unchanged payloads. Keep binary data binary.
+Run after bundling and asset generation. Pass the exact bytes of one bundle or data file to this Node helper. For a group of UTF-8 modules, serialize a map of relative paths to source strings in stable path order. Keep version numbers and timestamps out of unchanged payloads. Keep binary data binary.
 
 ```js
 import {createHash} from 'node:crypto'
@@ -20,11 +20,11 @@ export function pack(input) {
 }
 ```
 
-Write the returned bytes as a static `.bin` asset. Put its path, packed size and SHA-256 in the release inventory. Give the launcher the same information plus the original size through a table pinned to that release. Keep existing manifest schemas compatible. The four-byte prefix distinguishes the pack from a bare gzip stream. Serve as binary without declaring its inner gzip as HTTP Content-Encoding. Never depend on transfer compression to shrink the offline copy.
+Write the returned bytes as a static `.bin` asset. Give the launcher its path, packed size, SHA-256 and original size through a table pinned to that release. The four-byte prefix distinguishes the pack from a bare gzip stream. Serve as binary without declaring its inner gzip as HTTP Content-Encoding.
 
 ## Load
 
-Run this from the ordinary same-origin launcher. Provide the release's asset root URL and trusted entry. Use the game's existing integrity checks where equivalent. For older browsers, copy the bundled `assets/inflate.mjs` beside the launcher and include it in the verified offline inventory. It handles the fixed gzip header produced above. If all targets support native decompression, omit the fallback import and file.
+Run this from the ordinary same-origin launcher. Provide the release's asset root URL and trusted entry. Use the game's existing integrity checks where equivalent. For older browsers, copy the bundled `assets/inflate.mjs` beside the launcher. It handles the fixed gzip header produced above. If all targets support native decompression, omit the fallback import and file.
 
 ```js
 export async function unpack(entry, root) {
@@ -52,5 +52,5 @@ export async function unpack(entry, root) {
 ```
 
 - For data, pass the bytes to the existing loader. Decode UTF-8 with a fatal TextDecoder where appropriate. For a self-contained ES bundle, import a verified JavaScript Blob URL if policy permits. Use the bundler or a module parser for dependency graphs. Preserve shared module identity, re-exports, cycles, dynamic imports, asset paths and worker entry points. Resolve relative assets against their original URL. Keep blob URLs alive until consumers finish.
-- Keep the service worker, installer and recovery UI directly loadable. If a target blocks blob modules, keep normal script URLs and compress compatible data or serve verified unpacked modules through an existing worker with a working first visit. Preserve the site's security policy. For standalone HTML, embed packs and the decoder, count encoding overhead and avoid external fetches.
-- Cache the packed files only. Discard temporary buffers after loading. On failure, preserve the last working release and offer retry or repair. Verify native and fallback decoding, an interrupted update, a damaged pack, and cold offline startup before shipping.
+- Keep any existing service worker, installer and recovery UI directly loadable. If a target blocks blob modules, keep normal script URLs and compress compatible data or serve verified unpacked modules through an existing worker with a working first visit. Preserve the site's security policy. For standalone HTML, embed packs and the decoder, count encoding overhead and avoid external fetches.
+- Discard temporary buffers after loading. On failure, preserve the last working release and offer retry or repair. Verify native and fallback decoding, a damaged pack and cold startup before shipping.
