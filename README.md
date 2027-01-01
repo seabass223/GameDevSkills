@@ -1,5 +1,9 @@
 # Game Dev Skills
 
+Point your agent to [AGENTS.md](AGENTS.md) at the root of this repository. A short prompt is enough.
+
+> Read `GameDevSkills/AGENTS.md` first. Follow only the links that help with my task. If none fit, continue without a skill.
+
 Copy any skill folder into your project's `.agents/skills/` directory. Keep its assets and references with it. Each skill works independently.
 
 ## [Glass Gradients](skills/glass-gradients/SKILL.md)
