@@ -16,6 +16,7 @@ Ten original WebGL 2 fragment shaders inspired by [Areesha Fatima’s glass stud
 
 | Skill | Use it for | Original project |
 | --- | --- | --- |
+| [Procedural Worlds ↗](https://github.com/proyecto26/procedural-island-skills/blob/main/skills/procedural-worlds/SKILL.md) | Seeded islands and villages in Three.js, PixiJS 3D, Babylon.js or PlayCanvas | [Procedural Island Skills by Proyecto 26](https://github.com/proyecto26/procedural-island-skills) |
 | [Procedural Ground Cover](skills/procedural-ground-cover/SKILL.md) | Grass, crops, vineyards and wildflowers in Three.js | [WeedsJS by Maximilian Georg Liebscher](https://github.com/maxliebscher/WeedsJS) |
 | [Endless Scene ↗](https://github.com/josazar/skill-endless-scene/blob/main/skills/endless-scene/SKILL.md) | Looping 3D travel scenes in Spline | [Endless Scene by Joseph Azar](https://github.com/josazar/skill-endless-scene) |
 | [Volumetric Clouds](skills/volumetric-clouds/SKILL.md) | Cloud formations, airflow and lighting in WebGL 2 | [Cloud Lab by Lovis Odin](https://github.com/lovisdotio/cloud-lab) |

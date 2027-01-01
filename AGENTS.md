@@ -10,6 +10,7 @@ If the user requests a specific skill, go straight to it. Otherwise, use this ta
 | Configure a Home Screen manifest, enable offline play or fix stale cached builds | [manifest-offline-cache](skills/manifest-offline-cache/SKILL.md) | Only when requested or accepted. A manifest alone doesn't require a worker. |
 | Balance income, costs, crafting or trade | [game-economy](skills/game-economy/SKILL.md) | Can players afford or obtain the upgrade? |
 | Design loot, unlocks or persistent progression | [game-rewards](skills/game-rewards/SKILL.md) | Is the upgrade useful, eligible and worth choosing? |
+| Generate a 3D island, landscape or village from a seed | [Procedural Worlds ↗](https://github.com/proyecto26/procedural-island-skills/blob/main/skills/procedural-worlds/SKILL.md) | Use Proyecto 26's skill for repeatable terrain, waterways and walkable buildings. |
 | Make a 3D world believable | [realistic-scene-polish](skills/realistic-scene-polish/SKILL.md) | Materials, light or movement feel physically wrong. |
 | Make stylized gameplay readable | [stylized-scene-polish](skills/stylized-scene-polish/SKILL.md) | Silhouettes disappear, colors compete or hits lack impact. |
 | Choose grass, crops or wildflowers for a game environment | [procedural-ground-cover](skills/procedural-ground-cover/SKILL.md) | WeedsJS planting, terrain and player contact references. |
